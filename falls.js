@@ -373,13 +373,121 @@
     for (const [u, a] of stops) mask.addColorStop(u, "rgba(0,0,0," + a + ")");
     dirty = true;
   }
+  // Pixel wildlife is tied to the waterfall's scroll clock, including the
+  // submerged part of the tail and the wake behind each swimmer.
+  function crocodile(x, y, direction, size, phase) {
+    c.save();
+    c.translate(round(x), round(y));
+    c.scale(direction * size, size);
+    const dark = "#102820",
+      deep = "#305639",
+      green = "#618b45",
+      light = "#a6c968";
+    const t = clock * 1.8 + phase;
+    for (let i = 0; i < 5; i++) {
+      const u = (t * 0.17 + i * 0.23) % 1;
+      rect(-37 - u * 12, 2 + (i % 3), 4 + u * 8, 1, "#498b90");
+    }
+    rect(-26, 1, 52, 2, "#0c3034");
+    for (let j = 0; j < 14; j++) {
+      const lift = sin(j * 0.45 - t) * 1.6;
+      const h = 1 + floor(j * 0.38);
+      rect(-39 + j * 2, lift - h * 0.6, 3, h, dark);
+      rect(-39 + j * 2, lift - h * 0.6, 3, 1, j % 2 ? light : green);
+    }
+    for (let i = 0; i < 6; i++) {
+      let dx = -23 + i * 4;
+      rect(dx, -5 - (i % 2), 3, 5, dark);
+      rect(dx, -5 - (i % 2), 2, 2, light);
+    }
+    rect(-24, -3, 25, 5, deep);
+    rect(-20, -4, 19, 3, green);
+    for (let i = 0; i < 5; i++) rect(-19 + i * 4, -2, 2, 1, deep);
+    // Brow, raised eyes, long jaw and nostrils.
+    rect(-4, -6, 14, 8, dark);
+    rect(-1, -9, 5, 5, dark);
+    rect(5, -10, 6, 6, dark);
+    rect(-3, -5, 15, 6, green);
+    rect(0, -8, 4, 4, green);
+    rect(5, -9, 5, 6, green);
+    rect(5, -9, 5, 1, light);
+    if (cos(t * 0.86) < 0.971) {
+      rect(6, -8, 4, 3, "#ffd365");
+      rect(8, -8, 1, 3, dark);
+      rect(1, -7, 2, 2, "#ffd365");
+    } else rect(6, -6, 4, 1, dark);
+    rect(9, -4, 17, 6, dark);
+    rect(10, -4, 16, 3, green);
+    rect(11, -4, 13, 1, light);
+    rect(21, -6, 5, 3, green);
+    rect(23, -6, 2, 1, dark);
+    rect(7, 0, 18, 1, "#c8d686");
+    for (const i of [10, 15, 20]) rect(i, -1, 1, 2, "#fff3cb");
+    rect(-31, 1, 24, 1, "#498b90");
+    rect(2, 2, 18, 1, "#5ba1a4");
+    rect(22, 1, 7, 1, "#a0dace");
+    for (let i = 0; i < 3; i++) {
+      const u = (t * 0.24 + i / 3) % 1;
+      rect(27 + u * 8, -u * 5, 1, 1, "#80c3bc");
+    }
+    c.restore();
+  }
+  function wildlife(front, pool) {
+    if (front <= 2.42) return;
+    c.save();
+    const compact = innerWidth <= 1020;
+    const bank = min(
+      W * 0.235,
+      max(0, ((innerWidth - 664) * W) / (2 * innerWidth)),
+    );
+    const size = min(1.21, H / 325, compact ? W / 295 : bank / 97);
+    const margin = compact ? W * 0.18 : bank * 0.48;
+    // The phone companion occupies the bottom strip of the homepage.
+    const bar = document.querySelector("#buddy.compact");
+    const bottom = H;
+    const line = bottom - (H - pool) * 0.32;
+    c.globalAlpha = min(1, (front - 2.42) * 2) * (bar ? 0.88 : compact ? 0.5 : 1);
+    for (let side of [1, -1]) {
+      const t = clock * (side === 1 ? 0.55 : 0.42) + side;
+      const scale = size * (side === 1 ? 1 : 0.81);
+      const offset = margin + scale * (7 + sin(t) * 11);
+      const x = side === 1 ? offset : W - offset;
+      const y = line + scale * (sin(t * 3) * 0.85 + (side === 1 ? 0 : -4));
+      crocodile(x, y, side, scale, side);
+      c.save();
+      c.translate(side === 1 ? 0 : W, line);
+      c.scale(side * size, size);
+      for (let i = 0; i < 6; i++) {
+        let h = 7 + sin(i * 9) * 5;
+        rect(i * 2, -h, 1, h + 3, "#618452");
+        if (i % 2 === 1) rect(i * 2, -h - 3, 2, 4, "#c5844b");
+      }
+      let lily = compact ? 78 : margin / size + 51;
+      rect(lily - 6, -1, 13, 2, "#527f51");
+      rect(lily - 3, -2, 8, 1, "#97bb71");
+      rect(lily - 2, -4, 5, 2, "#e69bb2");
+      rect(lily, -5, 1, 3, "#ffe2a4");
+      c.restore();
+    }
+    c.restore();
+  }
+
   function paint() {
+    const bar = document.querySelector("#buddy.compact");
+    const height = bar ? "calc(100dvh - " + bar.offsetHeight + "px)" : "";
+    if (canvas.style.height !== height) canvas.style.height = height;
     wet = [];
     c.clearRect(0, 0, W, H);
     c.drawImage(terrain, 0, 0);
     // A short archive or article should reach the final pool by the end.
-    const available = max(1, document.documentElement.scrollHeight - innerHeight);
-    const front = min(3, (3 * depth) / min(available, 980, max(540, innerHeight * 0.95)));
+    const available = max(
+      1,
+      document.documentElement.scrollHeight - innerHeight,
+    );
+    const front = min(
+      3,
+      (3 * depth) / min(available, 980, max(540, innerHeight * 0.95)),
+    );
     for (const [x, y, X, Y, w, delay, duration, alpha] of paths) {
       if (front <= delay) continue;
       c.globalAlpha = alpha;
@@ -404,6 +512,7 @@
     c.globalCompositeOperation = "destination-in";
     rect(0, 0, W, H, mask);
     c.globalCompositeOperation = "source-over";
+    wildlife(front, pool);
     window.drawNetwork?.(depth, travel, velocity, front / 3);
   }
   function schedule() {
@@ -416,7 +525,10 @@
     pending = false;
     const dt = min(0.06, (now - last) / 1000);
     last = now;
-    const paused = document.body.classList.contains("paused") || (!document.querySelector("#buddy") && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const paused =
+      document.body.classList.contains("paused") ||
+      (!document.querySelector("#buddy") &&
+        matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (paused && !dirty) return;
     let target = paused ? depth : max(0, scrollY);
     let old = depth;
