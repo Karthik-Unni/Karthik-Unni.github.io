@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How three strangers built Minnal-Q in Kochi — Karthik Unnikrishnan</title><link rel="stylesheet" href="../style.css"></head>
+<body><nav><div class="prompt">cat posts/quantum.txt</div><div class="nav-line"><span class="nav-host">karthik-unni@github.io</span><a href="../index.html">← home</a><a href="../blog.html">← all posts</a></div></nav>
+<article><div class="post-header"><h1>How three strangers built Minnal-Q in Kochi</h1><div class="post-info">November 2026 · Karthik Unnikrishnan · 1 min read</div></div>
+<div class="post-body">
+<p>
+          On November 1, 2026, I walked into TinkerSpace Kochi for Qiskit Fall
+          Fest without a team. I’d never tried quantum computing, either.
+        </p>
+<p>
+          That’s where I met Rahul M J and Nandith Narayanan. By the end of
+          Quantum Hack Day, the three of us had built Minnal-Q and taken second
+          place.
+        </p>
+<h2>Which ambulance goes where?</h2>
+<p>
+          Say two calls come in almost together. The ambulance closest to the
+          first caller might also be the only one close to the second. Picking
+          the nearest vehicle for each call in isolation can leave someone
+          waiting much longer.
+        </p>
+<p>
+          That’s what made dispatch an interesting first problem. We could
+          describe a possible assignment with a series of yes-or-no decisions.
+          Each pairing of a vehicle and a call gets a bit. The tricky part is
+          putting a cost on a bad assignment, like sending one ambulance to two
+          places at once.
+        </p>
+<p>
+          In <a href="https://github.com/Karthik-Unni/MinnalQ">Minnal-Q</a>, we
+          used a quadratic binary optimization model and explored candidate
+          assignments with QAOA in IBM Qiskit. The app and the classical parts
+          of the system gave us a way to connect that abstract problem back to a
+          map.
+        </p>
+<h2>The bit I’ll remember</h2>
+<p>
+          My first experience of quantum computing involved learning the
+          vocabulary while talking through a dispatch problem with two people
+          I’d just met.
+        </p>
+<p>
+          I had a train to catch right after the results, so I missed the prize
+          photo. I’m glad I showed up for the rest of it.
+        </p>
+</div>
+<div class="post-nav"><a href="../blog.html">← all posts</a></div></article><script src="../site-fx.js"></script>
+<script src="../assets/three.min.js"></script>
+<script src="../network.js"></script>
+<script src="../falls.js"></script></body></html>
