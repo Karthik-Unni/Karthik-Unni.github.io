@@ -128,14 +128,14 @@ body::after {
 .prompt { position: relative; }
 
   </style>
-</head>
+<link rel="stylesheet" href="studio.css"></head>
 <body>
 
-<canvas id="bg"></canvas>
+<canvas id="bg"></canvas><div id="progress"></div><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("paused")</script>
 
 <!-- ── NAV ── -->
 <nav>
-  <div class="prompt">whoami</div>
+  <div class="commandbar"><div class="prompt">whoami</div><button data-console="term">[ ~ terminal ]</button><button data-console="chat">[ ask karthik.bot ]</button></div>
   <div class="nav-line">
     <span class="nav-host">karthik-unni@github.io</span>
     <span>~</span>
@@ -153,6 +153,17 @@ body::after {
   <div class="prompt">cat about.txt</div>
   <br />
 
+  <div id="dock">
+    <aside id="buddy" aria-label="Karthik’s robot double">
+      <div class="carrier">
+        <button class="scene" aria-label="Tap to dance, drag or use arrow keys to move" title="Tap to dance · drag to move"></button>
+        <button id="follow" hidden title="Resume following the page">[ follow ]</button>
+      </div>
+      <div class="bot-info"><span>~/karthik.bot</span><span id="position">about</span></div>
+      <span class="hint">tap to dance · drag</span>
+      <button id="ask" data-console="chat">[ ask ]</button> <button id="motion" type="button">[ pause ]</button>
+    </aside>
+  </div>
   <pre class="ascii-art" data-text="██╗  ██╗ █████╗ ██████╗ ████████╗██╗  ██╗██╗██╗  ██╗
 ██║ ██╔╝██╔══██╗██╔══██╗╚══██╔══╝██║  ██║██║██║ ██╔╝
 █████╔╝ ███████║██████╔╝   ██║   ███████║██║█████╔╝
@@ -169,12 +180,13 @@ body::after {
   <h1>Hi, I'm <span class="name-hi" id="typed-name"></span><span id="typed-cursor"></span></h1>
   <br />
   <p class="rv" style="--d:.05s">
-    3rd year undergrad at <span class="hi">Amrita Vishwa Vidyapeetham</span>, Kerala.
+    Third-year computer science and AI student at <span class="hi">Amrita Vishwa Vidyapeetham</span>, Kerala, class of 2028.
     I build AI systems, work on open-source infrastructure, and write about everything I learn.
   </p>
+  <p class="rv" style="--d:.09s"><a class="award-link" href="#awards">5× national-level hackathon winner</a> — two first places and three runner-up finishes. Most recently, I took second place at Qiskit Fall Fest in Kochi with <a href="posts/quantum.html">Minnal-Q</a>.</p>
+  <p class="rv" style="--d:.1s">I’m an AI engineering intern at <span class="hi">Ouantum AI</span>, where I use ultrasonic data to spot defects in concrete. At CISAI, I prototype AI agents and explore ideas from operating systems.</p>
   <p class="rv" style="--d:.12s">
-    Currently a mentee at <span class="hi">Magma</span> (Linux Foundation Networking) —
-    went from zero knowledge of mobile core networks to deploying a full
+    I completed my LFX mentorship at <span class="hi">Magma</span> (Linux Foundation Networking). I went from zero knowledge of mobile core networks to deploying a full
     <span class="hi">4G/5G network stack</span>, fixing a real bug across 14 files,
     and shipping a PR to a production codebase.
   </p>
@@ -183,7 +195,7 @@ body::after {
     and multimodal systems. <span class="muted">Exploring agentic AI frameworks and ML research.</span>
   </p>
   <p class="rv" style="--d:.24s">
-    Certified <span class="hi">AMD ROCm Certified Associate</span> — building and optimising AI workloads on the ROCm stack.
+    <span class="hi">AMD ROCm Certified Associate</span> — building and optimising AI workloads on the ROCm stack.
   </p>
   <div class="tags rv" style="--d:.31s">
     <span class="tag">machine learning</span>
@@ -199,7 +211,8 @@ body::after {
 <section id="work">
   <div class="divider"><span class="divider-label">## work &amp; achievements</span></div>
 
-  <h2>mentorships</h2>
+  <div class="live"><div class="commandbar"><div class="prompt">git status --live</div><button id="refresh">[ refresh ]</button></div><div id="git" aria-live="polite">Checking public GitHub activity…</div></div>
+  <h2>mentorships &amp; internships</h2>
 
   <div class="entry rv" style="--d:.04s">
     <div class="entry-header">
@@ -245,11 +258,55 @@ body::after {
     </div>
   </div>
 
-  <h2 style="margin-top:2rem">projects</h2>
+  
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title">Hackathon Mentor — YODHA 2.0</span><span class="entry-date">Oct 1–3, 2026</span></div>
+    <div class="entry-org">Jyothi Engineering College, Cheruthuruthy</div>
+    <div class="entry-desc">I mentored eight teams during a 48-hour national hackathon, helping them test assumptions and work through edge cases. Two teams from my section took first and second place.</div>
+    
+  </div>
+  <h2 id="projects" style="margin-top:2rem">projects</h2>
+
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/MinnalQ">Minnal-Q — Emergency Ambulance Routing ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">We combined classical routing with quantum optimization to match ambulances to emergency calls. Built at Qiskit Fall Fest Kochi with Rahul M J and Nandith Narayanan.</div>
+    <div class="tags"><span class="tag">qiskit</span><span class="tag">qaoa</span><span class="tag">qubo</span></div>
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/CogniCore">CogniCore — Character Intelligence ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">I built a framework for characters that remember past conversations, form relationships and adjust their plans as their world changes.</div>
+    <div class="tags"><span class="tag">multi-agent systems</span><span class="tag">rag</span><span class="tag">llms</span></div>
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/QPredRNN">QPredRNN — Video Frame Prediction ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">An experiment in combining recurrent memory and quantum circuits to predict what happens in the next frame of a video.</div>
+    <div class="tags"><span class="tag">quantum ml</span><span class="tag">lstm</span><span class="tag">computer vision</span></div>
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/cuda-attention-lab">CUDA Attention Lab ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">I’m writing GPU kernels from scratch to understand memory access, parallelism and the cost of transformer attention.</div>
+    <div class="tags"><span class="tag">cuda</span><span class="tag">gpu programming</span><span class="tag">transformers</span></div>
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/Resona">Resona — Acoustic Machine Monitoring ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">Resona learns how a machine normally sounds and flags unusual behavior as operating conditions change.</div>
+    <div class="tags"><span class="tag">deep learning</span><span class="tag">audio</span><span class="tag">anomaly detection</span></div>
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="https://github.com/Karthik-Unni/ivide-radio">Ivide Radio ↗</a></span><span class="entry-date">2026</span></div>
+    
+    <div class="entry-desc">An online radio station that recreates a Kerala private bus ride with retro Malayalam songs and classic film hits.</div>
+    <div class="tags"><span class="tag">web</span><span class="tag">audio</span></div>
+  </div>
 
   <div class="entry rv" style="--d:.04s">
     <div class="entry-header">
-      <span class="entry-title">LOOM-GPT — Local Transformer Laboratory</span>
+      <span class="entry-title"><a href="https://github.com/Karthik-Unni/Loom-gpt">LOOM-GPT — Local Transformer Laboratory ↗</a></span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-desc">
@@ -264,7 +321,7 @@ body::after {
 
   <div class="entry rv" style="--d:.09s">
     <div class="entry-header">
-      <span class="entry-title">Orbita — AI Supply Chain Platform</span>
+      <span class="entry-title"><a href="https://github.com/Karthik-Unni/Orbita-">Orbita — AI Supply Chain Platform ↗</a></span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-desc">
@@ -305,7 +362,7 @@ body::after {
 
   <div class="entry rv" style="--d:.24s">
     <div class="entry-header">
-      <span class="entry-title">NYAYA-Setu — AI Legal Assistance</span>
+      <span class="entry-title"><a href="https://github.com/Karthik-Unni/Nyaya-Setu-">NYAYA-Setu — AI Legal Assistance ↗</a></span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-desc">
@@ -318,7 +375,7 @@ body::after {
 
   <div class="entry rv" style="--d:.29s">
     <div class="entry-header">
-      <span class="entry-title">Gesture-Controlled Infotainment System</span>
+      <span class="entry-title"><a href="https://github.com/Karthik-Unni/AeroUI">Gesture-Controlled Infotainment System ↗</a></span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-desc">
@@ -342,7 +399,21 @@ body::after {
     </div>
   </div>
 
-  <h2 style="margin-top:2rem">achievements &amp; awards</h2>
+  <p>Recently pushed on GitHub</p><div id="recent"><a href="https://github.com/Karthik-Unni/CogniCore">CogniCore ↗</a><a href="https://github.com/Karthik-Unni/MinnalQ">MinnalQ ↗</a><a href="https://github.com/Karthik-Unni/QPredRNN">QPredRNN ↗</a><a href="https://github.com/Karthik-Unni/cuda-attention-lab">cuda-attention-lab ↗</a></div>
+  <h2 style="margin-top:2rem" id="awards">achievements &amp; awards</h2>
+  <div id="shelf"><canvas aria-hidden="true"></canvas><div id="cups"></div></div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title"><a href="posts/quantum.html">🥈 Qiskit Fall Fest — Quantum Hack Day Kochi · Runner-up ↗</a></span><span class="entry-date">Nov 1, 2026</span></div>
+    <div class="entry-org">QuantumX · TinkerSpace Kochi</div>
+    <div class="entry-desc">I arrived solo and met my teammates at the venue. We took second place with Minnal-Q, my first hands-on quantum computing project.</div>
+    
+  </div>
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title">🥈 Startathon 2026 — Runner-up</span><span class="entry-date">2026</span></div>
+    <div class="entry-org">Sree Chitra Thirunal College of Engineering, Thiruvananthapuram</div>
+    <div class="entry-desc">We reached the final 20 from a field of 145+ teams, then took second place and a ₹60,000 team prize in the 30-hour finale.</div>
+    
+  </div>
 
   <div class="entry rv" style="--d:.04s">
     <div class="entry-header">
@@ -350,22 +421,25 @@ body::after {
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-org">SCT College of Engineering, Thiruvananthapuram</div>
+    <div class="entry-desc">Team Synapz won the 48-hour InApp and IEEE Kerala Young Professionals hackathon with CIVIA, a kiosk for accessing civic and legal services.</div>
   </div>
 
   <div class="entry rv" style="--d:.09s">
     <div class="entry-header">
-      <span class="entry-title">🥈 InApp Epochon 2.0 — Runner Up</span>
+      <span class="entry-title">🥈 EpochOn 2.0 — Runner Up</span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-org">ACM — Amrita Vishwa Vidyapeetham, Amritapuri</div>
+    <div class="entry-desc">Our team built Nyaya Setu, a multi-agent system that helps people describe a legal issue, find relevant cases and draft documents.</div>
   </div>
 
   <div class="entry rv" style="--d:.14s">
     <div class="entry-header">
-      <span class="entry-title">🏆 Codex 26' Hackathon — Winner</span>
+      <span class="entry-title">🏆 CODEX 2026 Hackathon — Winner</span>
       <span class="entry-date">2026</span>
     </div>
     <div class="entry-org">TKM Institute of Technology</div>
+    <div class="entry-desc">Rohan Sreejith, Rijin Rajeevan and I built an agent-based supply chain kiosk in 24 hours and won ₹50,000 as Team Synapz.</div>
   </div>
 
   <div class="entry rv" style="--d:.19s">
@@ -390,7 +464,14 @@ body::after {
     </div>
   </div>
 
-  <h2 style="margin-top:2rem">stack</h2>
+
+  <div class="entry rv">
+    <div class="entry-header"><span class="entry-title">Google DeepMind Bangalore Hackathon</span><span class="entry-date">2026</span></div>
+    <div class="entry-org">Selected participant · 250 builders from 4,000+ applications</div>
+    <div class="entry-desc">Rohan and I built a conversational video prototype using Gemini Omni Flash and NB2 Lite. Gemma 4 kept track of decisions on the device across multiple rounds of edits.</div>
+    
+  </div>
+  <h2 style="margin-top:2rem" id="stack">stack</h2>
   <div class="tags rv" style="--d:.06s">
     <span class="tag">python</span>
     <span class="tag">fastapi</span>
@@ -404,6 +485,12 @@ body::after {
     <span class="tag">linux / unix</span>
     <span class="tag">git</span>
     <span class="tag">rest apis</span>
+    <span class="tag">pytorch</span>
+    <span class="tag">cuda</span>
+    <span class="tag">qiskit</span>
+    <span class="tag">rocm</span>
+    <span class="tag">hip</span>
+    <span class="tag">rag</span>
   </div>
 </section>
 
@@ -415,6 +502,8 @@ body::after {
     — <a href="blog.html">all posts →</a>
   </p>
   <ul class="post-list">
+    <li class="post-item rv" data-cat="project"><a class="post-link" href="posts/quantum.html">How three strangers built Minnal-Q in Kochi</a>
+    <div class="post-meta"><span class="post-cat cat-project">project</span><span>Nov 2026</span></div></li>
     <li class="post-item">
       <a href="posts/magma-experience.html" class="post-link">From zero to 5G — my Magma mentorship experience</a>
       <div class="post-meta"><span class="post-cat cat-mentorship">mentorship</span><span>Jan 2026</span></div>
@@ -423,13 +512,26 @@ body::after {
       <a href="posts/log1.html" class="post-link">Understanding Transformers — Engineering Log #1</a>
       <div class="post-meta"><span class="post-cat cat-log">log</span><span>23-04-2026</span></div>
     </li>
+  <li class="post-item rv" style="--d:.14s" data-cat="project">
+    <a href="posts/Hackthon-Diary.html" class="post-link">Build Break Repeat — Hackthon Log</a>
+    <div class="post-meta"><span class="post-cat cat-project">project</span><span>Jan–March 2026</span></div>
+  </li>
+  <li class="post-item rv" style="--d:.18s" data-cat="project">
+    <a href="posts/LoomGPT.html" class="post-link">Beyond APIs: How I Built LOOM-GPT</a>
+    <div class="post-meta"><span class="post-cat cat-project">project</span><span>June 2026</span></div>
+  </li>
+  <li class="post-item rv" style="--d:.22s" data-cat="project">
+    <a href="posts/CogniCore.html" class="post-link">A Brain for NPCs</a>
+    <div class="post-meta"><span class="post-cat cat-project">project</span><span>June 2026</span></div>
+  </li>
   </ul>
   <p style="margin-top:1.2rem">
     <a href="blog.html" class="btn-text">→ see all writing</a>
   </p>
 </section>
 
-<footer>
+<footer id="end"><p id="local"></p>
+  <p><button data-console="term">[ terminal ]</button> · <button data-console="chat">[ ask karthik.bot ]</button> · <a href="resume.html">résumé ↗</a></p>
   karthik unnikrishnan ·
   <a href="https://github.com/Karthik-Unni" target="_blank">github</a> ·
   <a href="mailto:karthikunni2111@gmail.com">email</a> ·
@@ -443,174 +545,8 @@ body::after {
      Color palette matches site: green #98c379, amber #e5c07b,
      blue #61afef on near-black #0c0c0c bg.
 ═══════════════════════════════════════════════════════ -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function () {
-  const C = document.getElementById('bg');
-  const W = () => window.innerWidth;
-  const H = () => window.innerHeight;
-
-  const renderer = new THREE.WebGLRenderer({ canvas: C, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.setSize(W(), H());
-
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(55, W()/H(), 0.1, 300);
-  cam.position.set(0, 0, 60);
-
-  /* ── palette ── */
-  const GREEN = new THREE.Color('#98c379');
-  const AMBER = new THREE.Color('#e5c07b');
-  const BLUE  = new THREE.Color('#61afef');
-  const DIM   = new THREE.Color('#2a2a2a');
-
-  /* ── NODE SETUP ──────────────────────────────────────
-     3 types:
-     • HUB   (4)  — bigger sphere, green, slow pulse
-     • MID   (14) — small sphere, amber
-     • LEAF  (30) — tiny sphere, dim blue/grey
-  ───────────────────────────────────────────────────── */
-  const N_HUB = 4, N_MID = 14, N_LEAF = 30;
-  const N = N_HUB + N_MID + N_LEAF;
-  const SX = 46, SY = 34, SZ = 18;
-
-  const nodes = [];      /* {mesh, pos, vel, type, phase} */
-
-  function mkNode(r, color, type) {
-    const geo = new THREE.SphereGeometry(r, 10, 10);
-    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: type === 'hub' ? 0.9 : type === 'mid' ? 0.6 : 0.35 });
-    const mesh = new THREE.Mesh(geo, mat);
-    return { mesh, mat, type };
-  }
-
-  /* hubs */
-  for (let i = 0; i < N_HUB; i++) {
-    const n = mkNode(0.55, GREEN, 'hub');
-    n.phase = Math.random() * Math.PI * 2;
-    n.pos = new THREE.Vector3((Math.random()-.5)*SX*1.4, (Math.random()-.5)*SY*1.4, (Math.random()-.5)*SZ);
-    n.vel = new THREE.Vector3((Math.random()-.5)*0.012, (Math.random()-.5)*0.009, (Math.random()-.5)*0.003);
-    n.mesh.position.copy(n.pos);
-    nodes.push(n);
-    scene.add(n.mesh);
-  }
-  /* mid */
-  for (let i = 0; i < N_MID; i++) {
-    const n = mkNode(0.28, AMBER, 'mid');
-    n.phase = Math.random() * Math.PI * 2;
-    n.pos = new THREE.Vector3((Math.random()-.5)*SX*1.6, (Math.random()-.5)*SY*1.6, (Math.random()-.5)*SZ);
-    n.vel = new THREE.Vector3((Math.random()-.5)*0.009, (Math.random()-.5)*0.007, (Math.random()-.5)*0.002);
-    n.mesh.position.copy(n.pos);
-    nodes.push(n);
-    scene.add(n.mesh);
-  }
-  /* leaf */
-  for (let i = 0; i < N_LEAF; i++) {
-    const n = mkNode(0.13, BLUE, 'leaf');
-    n.phase = Math.random() * Math.PI * 2;
-    n.pos = new THREE.Vector3((Math.random()-.5)*SX*1.8, (Math.random()-.5)*SY*1.8, (Math.random()-.5)*SZ);
-    n.vel = new THREE.Vector3((Math.random()-.5)*0.006, (Math.random()-.5)*0.005, 0);
-    n.mesh.position.copy(n.pos);
-    nodes.push(n);
-    scene.add(n.mesh);
-  }
-
-  /* ── EDGES ─────────────────────────────────────────── */
-  const LINK_DIST = { hub: 30, mid: 18, leaf: 10 };
-  const MAX_E = N * N;
-  const eVerts = new Float32Array(MAX_E * 6);
-  const eGeo = new THREE.BufferGeometry();
-  eGeo.setAttribute('position', new THREE.BufferAttribute(eVerts, 3));
-  /* 3 edge materials, one per colour combo — use mid opacity */
-  const eMat = new THREE.LineBasicMaterial({ color: GREEN, transparent: true, opacity: 0.10 });
-  const eLines = new THREE.LineSegments(eGeo, eMat);
-  scene.add(eLines);
-
-  /* ── RING around hub nodes ──────────────────────────── */
-  nodes.slice(0, N_HUB).forEach(n => {
-    const rGeo = new THREE.RingGeometry(0.75, 0.82, 32);
-    const rMat = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.18, side: THREE.DoubleSide });
-    const ring = new THREE.Mesh(rGeo, rMat);
-    ring.rotation.x = Math.PI / 2;
-    n.mesh.add(ring);
-    n.ring = ring;
-  });
-
-  /* ── SCROLL PARALLAX ─────────────────────────────── */
-  let scrollY = 0;
-  window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
-
-  /* ── RESIZE ──────────────────────────────────────── */
-  window.addEventListener('resize', () => {
-    renderer.setSize(W(), H());
-    cam.aspect = W()/H();
-    cam.updateProjectionMatrix();
-  });
-
-  /* ── MOUSE subtle attraction ─────────────────────── */
-  const mouse = new THREE.Vector2(0, 0);
-  window.addEventListener('mousemove', e => {
-    mouse.x = (e.clientX / W() - 0.5) * 2;
-    mouse.y = -(e.clientY / H() - 0.5) * 2;
-  });
-
-  /* ── ANIMATE ─────────────────────────────────────── */
-  const tmp = new THREE.Vector3();
-  let t = 0;
-  function tick() {
-    requestAnimationFrame(tick);
-    t += 0.016;
-
-    /* drift + wrap nodes */
-    nodes.forEach((n, i) => {
-      n.pos.addScaledVector(n.vel, 1);
-      const bx = SX * (n.type==='leaf'?1.8:n.type==='mid'?1.6:1.4);
-      const by = SY * (n.type==='leaf'?1.8:n.type==='mid'?1.6:1.4);
-      if (n.pos.x >  bx) n.pos.x = -bx;
-      if (n.pos.x < -bx) n.pos.x =  bx;
-      if (n.pos.y >  by) n.pos.y = -by;
-      if (n.pos.y < -by) n.pos.y =  by;
-      n.mesh.position.copy(n.pos);
-
-      /* hub: size pulse + ring rotation */
-      if (n.type === 'hub') {
-        const s = 1 + 0.18 * Math.sin(t * 1.2 + n.phase);
-        n.mesh.scale.setScalar(s);
-        if (n.ring) n.ring.rotation.z += 0.008;
-      }
-      /* mid: gentle float */
-      if (n.type === 'mid') {
-        n.mesh.position.y += 0.04 * Math.sin(t * 0.7 + n.phase);
-      }
-    });
-
-    /* rebuild edges */
-    let ei = 0;
-    for (let i = 0; i < N; i++) {
-      for (let j = i+1; j < N; j++) {
-        const ni = nodes[i], nj = nodes[j];
-        const dist = LINK_DIST[ni.type === 'hub' || nj.type === 'hub' ? 'hub' :
-                               ni.type === 'mid' || nj.type === 'mid' ? 'mid' : 'leaf'];
-        tmp.subVectors(ni.pos, nj.pos);
-        if (tmp.length() < dist) {
-          eVerts[ei++]=ni.pos.x; eVerts[ei++]=ni.pos.y; eVerts[ei++]=ni.pos.z;
-          eVerts[ei++]=nj.pos.x; eVerts[ei++]=nj.pos.y; eVerts[ei++]=nj.pos.z;
-        }
-      }
-    }
-    for (let k=ei; k<eVerts.length; k++) eVerts[k]=0;
-    eGeo.attributes.position.needsUpdate = true;
-    eGeo.setDrawRange(0, ei/3);
-
-    /* camera: parallax + subtle mouse lean */
-    cam.position.y = -(scrollY * 0.008);
-    cam.position.x += (mouse.x * 2 - cam.position.x) * 0.02;
-    cam.lookAt(0, cam.position.y, 0);
-
-    renderer.render(scene, cam);
-  }
-  tick();
-})();
-</script>
+<script src="assets/three.min.js"></script>
+<script src="network.js"></script>
 
 <!-- ── TYPED NAME ── -->
 <script>
@@ -627,7 +563,7 @@ body::after {
       setTimeout(() => { if(cur) cur.style.display='none'; }, 2200);
     }
   }
-  setTimeout(type, 350);
+  if(document.body.classList.contains("paused"))el.textContent=txt;else setTimeout(type, 350);
 })();
 </script>
 
@@ -647,5 +583,9 @@ body::after {
 })();
 </script>
 
+<script src="companion.js"></script>
+<script src="robot.js"></script>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="head"><b id="panelTitle"></b><button id="close" aria-label="Close">[ esc × ]</button></div><div id="inside"></div></dialog>
+<script src="knowledge.js"></script><script src="studio.js"></script><script src="trophies.js"></script><script src="falls.js"></script>
 </body>
 </html>
